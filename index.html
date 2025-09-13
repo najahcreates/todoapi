@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My To-Do App</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 600px;
+      margin: 30px auto;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      margin: 10px 0;
+    }
+    .delete-btn {
+      margin-left: 10px;
+      color: red;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>To-Do List</h1>
+  
+  <input type="text" id="taskInput" placeholder="Enter a task" />
+  <button onclick="addTodo()">Add</button>
+
+  <ul id="todoList"></ul>
+
+  <script>
+    const API_URL = 'http://localhost:3000/todos';
+
+    // Load todos on page load
+    window.onload = getTodos;
+
+    async function getTodos() {
+      const res = await fetch(API_URL);
+      const todos = await res.json();
+
+      const list = document.getElementById('todoList');
+      list.innerHTML = '';
+
+      todos.forEach(todo => {
+        const li = document.createElement('li');
+        li.innerText = todo.task;
+
+        const delBtn = document.createElement('span');
+        delBtn.innerText = '❌';
+        delBtn.className = 'delete-btn';
+        delBtn.onclick = () => deleteTodo(todo.id);
+
+        li.appendChild(delBtn);
+        list.appendChild(li);
+      });
+    }
+
+    async function addTodo() {
+      const input = document.getElementById('taskInput');
+      const task = input.value.trim();
+      if (!task) return;
+
+      await fetch(API_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ task })
+      });
+
+      input.value = '';
+      getTodos();
+    }
+
+    async function deleteTodo(id) {
+      await fetch(`${API_URL}/${id}`, {
+        method: 'DELETE'
+      });
+      getTodos();
+    }
+  </script>
+</body>
+</html>
