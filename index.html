@@ -4,12 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Monochrome Todo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Chakra Petch', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
@@ -26,12 +29,14 @@
             margin-bottom: 40px;
             padding: 20px 0;
             border-bottom: 2px solid #333;
+            
         }
 
         h1 {
             font-size: 2.5rem;
             font-weight: 300;
             letter-spacing: 1px;
+            font-weight: 500;
         }
 
         .todo-container {
@@ -54,6 +59,7 @@
             font-size: 1rem;
             outline: none;
             transition: border-color 0.3s;
+            font-weight: 400;
         }
 
         .todo-input:focus {
@@ -86,6 +92,7 @@
             padding: 15px;
             border-bottom: 1px solid #eee;
             transition: background-color 0.3s;
+            
         }
 
         .todo-item:last-child {
@@ -99,6 +106,7 @@
         .todo-text {
             flex: 1;
             font-size: 1.1rem;
+            font-weight: 400;
         }
 
         .delete-btn {
@@ -167,7 +175,7 @@
 </head>
 <body>
     <header>
-        <h1>MONOCHROME TODO</h1>
+        <h1>MONOCHROME TODO LIST</h1>
     </header>
 
     <main class="todo-container">
@@ -199,7 +207,7 @@
             const notification = document.getElementById('notification');
             
             // API base URL
-            const API_URL = 'http://localhost:3901';
+            const API_URL = 'https://todoapi-oroe.onrender.com';
             
             // Show notification
             function showNotification(message, duration = 3000) {
